@@ -43,34 +43,27 @@ Linux runs the vast majority of production servers, containers, and cloud VMs. A
 
 ### Core Commands & Syntax
 
-```bash
-# --- Navigation ---
-pwd                          # Print working directory
-ls -lah /var/log              # List with (l)ong format, (a)ll hidden files, (h)uman-readable sizes
-cd /etc/nginx                 # Change directory
-find / -name "*.conf" 2>/dev/null   # Recursively find files by name, suppress permission errors
-tree -L 2 /opt                # Show directory tree, 2 levels deep
-
-# --- Permissions ---
-chmod 755 deploy.sh            # rwx for owner, r-x for group/other (755 = common for scripts)
-chmod u+x script.sh            # Add execute permission for the (u)ser/owner only
-chown appuser:appgroup /opt/app -R   # Change owner:group recursively
-umask 022                      # Default permission mask for newly created files
-
-# --- Process Management ---
-ps aux | grep nginx            # List all processes; filter by name
-top                             # Real-time process/resource monitor
-htop                            # Enhanced interactive version of top
-kill -15 <PID>                  # Graceful termination (SIGTERM)
-kill -9 <PID>                   # Force kill (SIGKILL) — last resort
-nice -n 10 ./heavy_job.sh        # Launch process with lower scheduling priority
-
-# --- systemd Service Management ---
-systemctl status nginx           # Check service status
-systemctl start|stop|restart nginx
-systemctl enable nginx           # Enable service to start on boot
-journalctl -u nginx -f           # Follow (tail) logs for a specific systemd unit
-```
+| Category | Command | Description |
+|---|---|---|
+| Navigation | `pwd` | Print working directory |
+| Navigation | `ls -lah /var/log` | List with (l)ong format, (a)ll hidden files, (h)uman-readable sizes |
+| Navigation | `cd /etc/nginx` | Change directory |
+| Navigation | `find / -name "*.conf" 2>/dev/null` | Recursively find files by name, suppress permission errors |
+| Navigation | `tree -L 2 /opt` | Show directory tree, 2 levels deep |
+| Permissions | `chmod 755 deploy.sh` | rwx for owner, r-x for group/other (755 = common for scripts) |
+| Permissions | `chmod u+x script.sh` | Add execute permission for the (u)ser/owner only |
+| Permissions | `chown appuser:appgroup /opt/app -R` | Change owner:group recursively |
+| Permissions | `umask 022` | Default permission mask for newly created files |
+| Process Management | `ps aux \| grep nginx` | List all processes; filter by name |
+| Process Management | `top` | Real-time process/resource monitor |
+| Process Management | `htop` | Enhanced interactive version of top |
+| Process Management | `kill -15 <PID>` | Graceful termination (SIGTERM) |
+| Process Management | `kill -9 <PID>` | Force kill (SIGKILL) — last resort |
+| Process Management | `nice -n 10 ./heavy_job.sh` | Launch process with lower scheduling priority |
+| systemd | `systemctl status nginx` | Check service status |
+| systemd | `systemctl start\|stop\|restart nginx` | Start, stop, or restart a service |
+| systemd | `systemctl enable nginx` | Enable service to start on boot |
+| systemd | `journalctl -u nginx -f` | Follow (tail) logs for a specific systemd unit |
 
 ### Real-World Practical Example
 
@@ -148,30 +141,22 @@ Every deployment — a Kubernetes Service, a load balancer, a CI runner pulling 
 
 ### Core Commands & Syntax
 
-```bash
-# --- Subnetting ---
-# 10.0.0.0/24 → 256 addresses (10.0.0.0 - 10.0.0.255), 254 usable hosts
-ipcalc 10.0.0.0/24              # Compute network range, broadcast, usable hosts
-
-# --- DNS ---
-nslookup api.example.com          # Basic DNS resolution query
-dig api.example.com +short        # Concise DNS lookup, preferred for scripting
-dig -x 34.12.1.9                  # Reverse DNS lookup (IP -> hostname)
-cat /etc/resolv.conf               # View configured DNS resolvers
-
-# --- Connectivity & Ports ---
-ping -c 4 8.8.8.8                  # Test reachability (4 packets)
-traceroute example.com              # Trace the network path/hops to a host
-curl -v https://api.example.com     # Verbose HTTP request, shows TLS handshake + headers
-ss -tulpn                           # Show all listening TCP/UDP ports with owning process (modern netstat)
-nc -zv example.com 443               # Test if a specific port is open (netcat)
-telnet example.com 80                # Legacy manual port-connect test
-
-# --- SSH Key Authentication ---
-ssh-keygen -t ed25519 -C "you@example.com"     # Generate a modern, fast, secure key pair
-ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host  # Install your public key on a remote server
-ssh -i ~/.ssh/id_ed25519 user@host               # Connect using a specific private key
-```
+| Category | Command | Description |
+|---|---|---|
+| Subnetting | `ipcalc 10.0.0.0/24` | Compute network range, broadcast, usable hosts (`/24` → 256 addresses, 254 usable hosts) |
+| DNS | `nslookup api.example.com` | Basic DNS resolution query |
+| DNS | `dig api.example.com +short` | Concise DNS lookup, preferred for scripting |
+| DNS | `dig -x 34.12.1.9` | Reverse DNS lookup (IP → hostname) |
+| DNS | `cat /etc/resolv.conf` | View configured DNS resolvers |
+| Connectivity & Ports | `ping -c 4 8.8.8.8` | Test reachability (4 packets) |
+| Connectivity & Ports | `traceroute example.com` | Trace the network path/hops to a host |
+| Connectivity & Ports | `curl -v https://api.example.com` | Verbose HTTP request, shows TLS handshake + headers |
+| Connectivity & Ports | `ss -tulpn` | Show all listening TCP/UDP ports with owning process (modern `netstat`) |
+| Connectivity & Ports | `nc -zv example.com 443` | Test if a specific port is open (netcat) |
+| Connectivity & Ports | `telnet example.com 80` | Legacy manual port-connect test |
+| SSH Key Authentication | `ssh-keygen -t ed25519 -C "you@example.com"` | Generate a modern, fast, secure key pair |
+| SSH Key Authentication | `ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host` | Install your public key on a remote server |
+| SSH Key Authentication | `ssh -i ~/.ssh/id_ed25519 user@host` | Connect using a specific private key |
 
 ### Real-World Practical Example
 
@@ -384,12 +369,12 @@ Bash is great for orchestration and file/text manipulation, but it degrades quic
 
 ### Core Commands & Syntax
 
-```bash
-python3 -m venv .venv                  # Create isolated virtual environment
-source .venv/bin/activate               # Activate it (Linux/macOS)
-pip install requests pyyaml boto3        # Install dependencies
-pip freeze > requirements.txt            # Pin exact versions for reproducibility
-```
+| Command | Description |
+|---|---|
+| `python3 -m venv .venv` | Create isolated virtual environment |
+| `source .venv/bin/activate` | Activate it (Linux/macOS) |
+| `pip install requests pyyaml boto3` | Install dependencies |
+| `pip freeze > requirements.txt` | Pin exact versions for reproducibility |
 
 ```python
 import requests
@@ -559,18 +544,18 @@ Working Tree  --git add-->  Staging Area  --git commit-->  Local Repo  --git pus
 
 ### Core Commands & Syntax
 
-```bash
-git init                          # Initialize a new local repository
-git status                         # Show state of working tree vs. staging vs. HEAD
-git add file.txt                   # Stage a specific file
-git add -p                         # Interactively stage specific hunks (patch mode)
-git commit -m "feat: add health check endpoint"   # Commit staged changes
-git log --oneline --graph --all    # Visualize commit DAG across all branches
-git diff                           # Working tree vs. staging area
-git diff --staged                  # Staging area vs. last commit
-git show <commit-sha>               # Inspect a specific commit's full diff
-git cat-file -p <sha>                # Inspect raw git object (blob/tree/commit) — low-level debugging
-```
+| Command | Description |
+|---|---|
+| `git init` | Initialize a new local repository |
+| `git status` | Show state of working tree vs. staging vs. HEAD |
+| `git add file.txt` | Stage a specific file |
+| `git add -p` | Interactively stage specific hunks (patch mode) |
+| `git commit -m "feat: add health check endpoint"` | Commit staged changes |
+| `git log --oneline --graph --all` | Visualize commit DAG across all branches |
+| `git diff` | Working tree vs. staging area |
+| `git diff --staged` | Staging area vs. last commit |
+| `git show <commit-sha>` | Inspect a specific commit's full diff |
+| `git cat-file -p <sha>` | Inspect raw git object (blob/tree/commit) — low-level debugging |
 
 ### Real-World Practical Example
 
@@ -627,35 +612,26 @@ In a team of any size, branch management determines whether history is a clean, 
 
 ### Core Commands & Syntax
 
-```bash
-# --- Branching ---
-git branch -a                          # List all branches (local + remote)
-git checkout -b feature/payment-retry   # Create and switch to a new branch
-git switch feature/payment-retry         # Modern equivalent of checkout for switching
-
-# --- Merging ---
-git checkout main
-git merge --no-ff feature/payment-retry  # Force a merge commit even if fast-forward is possible
-
-# --- Rebasing ---
-git checkout feature/payment-retry
-git rebase main                         # Replay feature commits on top of latest main
-git rebase -i HEAD~5                     # Interactively edit last 5 commits (squash/reword/drop)
-git rebase --continue                    # After resolving conflicts mid-rebase
-git rebase --abort                       # Bail out and restore pre-rebase state
-
-# --- Stashing ---
-git stash push -m "WIP: refactor auth"    # Shelve changes with a descriptive label
-git stash list                            # View all stashed changes
-git stash pop                             # Reapply most recent stash and remove it from stash list
-git stash apply stash@{2}                  # Reapply a specific stash without removing it
-
-# --- Conflict Resolution ---
-git status                                # Shows files with conflict markers
-git diff                                  # View conflict markers: <<<<<<<, =======, >>>>>>>
-git add resolved_file.txt                  # Mark conflict as resolved
-git commit                                 # Finalize merge (or `git rebase --continue`)
-```
+| Category | Command | Description |
+|---|---|---|
+| Branching | `git branch -a` | List all branches (local + remote) |
+| Branching | `git checkout -b feature/payment-retry` | Create and switch to a new branch |
+| Branching | `git switch feature/payment-retry` | Modern equivalent of checkout for switching |
+| Merging | `git checkout main` | Switch to the target branch before merging |
+| Merging | `git merge --no-ff feature/payment-retry` | Force a merge commit even if fast-forward is possible |
+| Rebasing | `git checkout feature/payment-retry` | Switch to the branch to be rebased |
+| Rebasing | `git rebase main` | Replay feature commits on top of latest main |
+| Rebasing | `git rebase -i HEAD~5` | Interactively edit last 5 commits (squash/reword/drop) |
+| Rebasing | `git rebase --continue` | After resolving conflicts mid-rebase |
+| Rebasing | `git rebase --abort` | Bail out and restore pre-rebase state |
+| Stashing | `git stash push -m "WIP: refactor auth"` | Shelve changes with a descriptive label |
+| Stashing | `git stash list` | View all stashed changes |
+| Stashing | `git stash pop` | Reapply most recent stash and remove it from stash list |
+| Stashing | `git stash apply stash@{2}` | Reapply a specific stash without removing it |
+| Conflict Resolution | `git status` | Shows files with conflict markers |
+| Conflict Resolution | `git diff` | View conflict markers: `<<<<<<<`, `=======`, `>>>>>>>` |
+| Conflict Resolution | `git add resolved_file.txt` | Mark conflict as resolved |
+| Conflict Resolution | `git commit` | Finalize merge (or `git rebase --continue`) |
 
 ### Real-World Practical Example
 
@@ -752,21 +728,17 @@ develop ──●──●──●──●──●──●──●──►
 
 ### Core Commands & Syntax
 
-```bash
-# --- Trunk-Based Development ---
-git checkout -b feat/short-lived main    # Branch lives < 1 day
-# ... small commit, open PR, get reviewed fast, merge same day ...
-git checkout main && git pull
-git branch -d feat/short-lived            # Delete immediately after merge
-
-# --- GitFlow (using git-flow extension) ---
-git flow init                              # Sets up develop/main + prefixes
-git flow feature start payment-retry        # Creates feature/payment-retry off develop
-git flow feature finish payment-retry        # Merges back into develop, deletes branch
-git flow release start 1.4.0                 # Creates release/1.4.0 from develop
-git flow release finish 1.4.0                 # Merges into main AND develop, tags v1.4.0
-git flow hotfix start 1.4.1                   # Branches from main for urgent prod fix
-```
+| Category | Command | Description |
+|---|---|---|
+| Trunk-Based Development | `git checkout -b feat/short-lived main` | Branch off main; lives < 1 day |
+| Trunk-Based Development | `git checkout main && git pull` | Sync main after the small commit/PR is reviewed and merged |
+| Trunk-Based Development | `git branch -d feat/short-lived` | Delete the branch immediately after merge |
+| GitFlow | `git flow init` | Sets up develop/main + prefixes |
+| GitFlow | `git flow feature start payment-retry` | Creates `feature/payment-retry` off develop |
+| GitFlow | `git flow feature finish payment-retry` | Merges back into develop, deletes branch |
+| GitFlow | `git flow release start 1.4.0` | Creates `release/1.4.0` from develop |
+| GitFlow | `git flow release finish 1.4.0` | Merges into main AND develop, tags `v1.4.0` |
+| GitFlow | `git flow hotfix start 1.4.1` | Branches from main for urgent prod fix |
 
 ### Real-World Practical Example
 
@@ -838,16 +810,16 @@ Containers solve the "works on my machine" problem by packaging an application w
 
 ### Core Commands & Syntax
 
-```bash
-docker --version                    # Verify Docker installation
-docker info                          # Runtime configuration and resource details
-docker run hello-world               # Verify container execution works end-to-end
-docker ps                            # List running containers
-docker ps -a                         # List all containers (including stopped)
-docker images                        # List local images
-docker inspect <container>           # Full JSON metadata: mounts, network, env, resource limits
-docker stats                         # Live CPU/memory/network usage per container
-```
+| Command | Description |
+|---|---|
+| `docker --version` | Verify Docker installation |
+| `docker info` | Runtime configuration and resource details |
+| `docker run hello-world` | Verify container execution works end-to-end |
+| `docker ps` | List running containers |
+| `docker ps -a` | List all containers (including stopped) |
+| `docker images` | List local images |
+| `docker inspect <container>` | Full JSON metadata: mounts, network, env, resource limits |
+| `docker stats` | Live CPU/memory/network usage per container |
 
 ### Real-World Practical Example
 
@@ -903,13 +875,13 @@ The `Dockerfile` is the single most impactful artifact for build speed, image si
 
 ### Core Commands & Syntax
 
-```bash
-docker build -t myapp:1.0 .                     # Build image from Dockerfile in current dir
-docker build --no-cache -t myapp:1.0 .            # Force rebuild ignoring layer cache
-docker build --target builder -t myapp:build .     # Build only up to a specific named stage
-docker history myapp:1.0                            # Inspect layer sizes to find bloat
-docker image prune -a                                # Remove all unused images (reclaim disk)
-```
+| Command | Description |
+|---|---|
+| `docker build -t myapp:1.0 .` | Build image from Dockerfile in current dir |
+| `docker build --no-cache -t myapp:1.0 .` | Force rebuild ignoring layer cache |
+| `docker build --target builder -t myapp:build .` | Build only up to a specific named stage |
+| `docker history myapp:1.0` | Inspect layer sizes to find bloat |
+| `docker image prune -a` | Remove all unused images (reclaim disk) |
 
 ### Real-World Practical Example
 
@@ -1015,16 +987,16 @@ Real applications are rarely a single container — an API needs a database, a c
 
 ### Core Commands & Syntax
 
-```bash
-docker compose up -d                  # Start all services in detached mode
-docker compose ps                      # List running services and their status
-docker compose logs -f api              # Follow logs for a specific service
-docker compose exec api sh               # Open a shell inside a running service
-docker compose down                       # Stop and remove containers, networks
-docker compose down -v                     # Also remove named volumes (destroys data!)
-docker compose build --no-cache            # Rebuild images from scratch
-docker compose config                       # Validate and print the fully resolved config
-```
+| Command | Description |
+|---|---|
+| `docker compose up -d` | Start all services in detached mode |
+| `docker compose ps` | List running services and their status |
+| `docker compose logs -f api` | Follow logs for a specific service |
+| `docker compose exec api sh` | Open a shell inside a running service |
+| `docker compose down` | Stop and remove containers, networks |
+| `docker compose down -v` | Also remove named volumes (destroys data!) |
+| `docker compose build --no-cache` | Rebuild images from scratch |
+| `docker compose config` | Validate and print the fully resolved config |
 
 ### Real-World Practical Example
 
@@ -1389,19 +1361,12 @@ Beyond pass/fail testing, production pipelines need continuous code-quality gati
 
 ### Core Commands & Syntax
 
-```bash
-# SonarQube scanner (typically run inside CI)
-sonar-scanner \
-  -Dsonar.projectKey=my-app \
-  -Dsonar.sources=. \
-  -Dsonar.host.url=https://sonarqube.example.com \
-  -Dsonar.login="$SONAR_TOKEN"
-
-# Docker registry management
-docker tag myapp:local ghcr.io/myorg/myapp:v1.4.0     # Tag for registry push
-docker push ghcr.io/myorg/myapp:v1.4.0                  # Push to registry
-docker manifest inspect ghcr.io/myorg/myapp:v1.4.0        # Inspect remote image metadata without pulling
-```
+| Category | Command | Description |
+|---|---|---|
+| SonarQube | `sonar-scanner -Dsonar.projectKey=my-app -Dsonar.sources=. -Dsonar.host.url=https://sonarqube.example.com -Dsonar.login="$SONAR_TOKEN"` | Run the SonarQube scanner (typically inside CI) |
+| Docker Registry | `docker tag myapp:local ghcr.io/myorg/myapp:v1.4.0` | Tag for registry push |
+| Docker Registry | `docker push ghcr.io/myorg/myapp:v1.4.0` | Push to registry |
+| Docker Registry | `docker manifest inspect ghcr.io/myorg/myapp:v1.4.0` | Inspect remote image metadata without pulling |
 
 ### Real-World Practical Example
 
@@ -1499,16 +1464,16 @@ Terraform lets you declare cloud infrastructure (VMs, networks, databases, DNS) 
 
 ### Core Commands & Syntax
 
-```bash
-terraform init                    # Download providers, initialize working directory
-terraform validate                 # Check syntax and internal consistency
-terraform fmt -recursive             # Auto-format all .tf files to canonical style
-terraform plan -out=tfplan            # Show proposed changes without applying them
-terraform apply tfplan                 # Apply the exact reviewed plan
-terraform destroy                       # Tear down all managed infrastructure
-terraform state list                     # List all resources tracked in state
-terraform output vpc_id                    # Print a specific output value
-```
+| Command | Description |
+|---|---|
+| `terraform init` | Download providers, initialize working directory |
+| `terraform validate` | Check syntax and internal consistency |
+| `terraform fmt -recursive` | Auto-format all `.tf` files to canonical style |
+| `terraform plan -out=tfplan` | Show proposed changes without applying them |
+| `terraform apply tfplan` | Apply the exact reviewed plan |
+| `terraform destroy` | Tear down all managed infrastructure |
+| `terraform state list` | List all resources tracked in state |
+| `terraform output vpc_id` | Print a specific output value |
 
 ### Real-World Practical Example
 
@@ -1705,14 +1670,14 @@ Terraform state is the single source of truth mapping your HCL configuration to 
 
 ### Core Commands & Syntax
 
-```bash
-terraform init -backend-config="backend.hcl"    # Initialize with remote backend config
-terraform state list                              # List resources tracked in current state
-terraform state show aws_instance.web              # Inspect a specific resource's state attributes
-terraform state mv aws_instance.old aws_instance.new  # Rename a resource without destroy/recreate
-terraform import aws_instance.web i-0123456789        # Bring an existing, unmanaged resource under Terraform
-terraform force-unlock <LOCK_ID>                        # Manually break a stuck state lock (use with caution)
-```
+| Command | Description |
+|---|---|
+| `terraform init -backend-config="backend.hcl"` | Initialize with remote backend config |
+| `terraform state list` | List resources tracked in current state |
+| `terraform state show aws_instance.web` | Inspect a specific resource's state attributes |
+| `terraform state mv aws_instance.old aws_instance.new` | Rename a resource without destroy/recreate |
+| `terraform import aws_instance.web i-0123456789` | Bring an existing, unmanaged resource under Terraform |
+| `terraform force-unlock <LOCK_ID>` | Manually break a stuck state lock (use with caution) |
 
 ### Real-World Practical Example
 
@@ -1825,15 +1790,15 @@ Where Terraform provisions infrastructure (the "what exists"), Ansible configure
 
 ### Core Commands & Syntax
 
-```bash
-ansible all -i inventory.ini -m ping                  # Test connectivity to all inventory hosts
-ansible-playbook -i inventory.ini site.yml               # Run a playbook
-ansible-playbook site.yml --check                          # Dry-run — show what WOULD change
-ansible-playbook site.yml --limit webservers                 # Run against a specific host group only
-ansible-playbook site.yml --tags "nginx"                       # Run only tasks tagged "nginx"
-ansible-vault encrypt secrets.yml                                # Encrypt a file containing sensitive vars
-ansible-galaxy install geerlingguy.nginx                          # Install a community role
-```
+| Command | Description |
+|---|---|
+| `ansible all -i inventory.ini -m ping` | Test connectivity to all inventory hosts |
+| `ansible-playbook -i inventory.ini site.yml` | Run a playbook |
+| `ansible-playbook site.yml --check` | Dry-run — show what WOULD change |
+| `ansible-playbook site.yml --limit webservers` | Run against a specific host group only |
+| `ansible-playbook site.yml --tags "nginx"` | Run only tasks tagged "nginx" |
+| `ansible-vault encrypt secrets.yml` | Encrypt a file containing sensitive vars |
+| `ansible-galaxy install geerlingguy.nginx` | Install a community role |
 
 ### Real-World Practical Example
 
@@ -1990,15 +1955,15 @@ Kubernetes automates the deployment, scaling, self-healing, and networking of co
 
 ### Core Commands & Syntax
 
-```bash
-kubectl cluster-info                    # Show control plane endpoint addresses
-kubectl get nodes -o wide                 # List worker nodes, status, roles, kubelet version
-kubectl describe node <node-name>           # Detailed node info: capacity, allocated resources, conditions
-kubectl get componentstatuses                 # Health of control plane components (older clusters)
-kubectl top nodes                               # CPU/memory usage per node (requires metrics-server)
-kubectl config get-contexts                       # List available cluster contexts
-kubectl config use-context <context-name>            # Switch active cluster context
-```
+| Command | Description |
+|---|---|
+| `kubectl cluster-info` | Show control plane endpoint addresses |
+| `kubectl get nodes -o wide` | List worker nodes, status, roles, kubelet version |
+| `kubectl describe node <node-name>` | Detailed node info: capacity, allocated resources, conditions |
+| `kubectl get componentstatuses` | Health of control plane components (older clusters) |
+| `kubectl top nodes` | CPU/memory usage per node (requires metrics-server) |
+| `kubectl config get-contexts` | List available cluster contexts |
+| `kubectl config use-context <context-name>` | Switch active cluster context |
 
 ### Real-World Practical Example
 
@@ -2057,18 +2022,18 @@ These are the everyday building blocks of any Kubernetes application. A **Pod** 
 
 ### Core Commands & Syntax
 
-```bash
-kubectl apply -f deployment.yaml            # Create/update resources from a manifest
-kubectl get pods -o wide                      # List Pods with node placement and IP
-kubectl get deployments                         # List Deployments and rollout status
-kubectl rollout status deployment/api             # Watch a rolling update's progress
-kubectl rollout undo deployment/api                 # Roll back to the previous Deployment revision
-kubectl scale deployment/api --replicas=5              # Manually scale replica count
-kubectl create secret generic db-creds --from-literal=password=s3cr3t   # Create a Secret imperatively
-kubectl get secret db-creds -o jsonpath='{.data.password}' | base64 -d    # Decode a Secret's value
-kubectl exec -it <pod-name> -- /bin/sh                                     # Shell into a running container
-kubectl logs -f <pod-name> --previous                                        # Logs from a crashed container's last run
-```
+| Command | Description |
+|---|---|
+| `kubectl apply -f deployment.yaml` | Create/update resources from a manifest |
+| `kubectl get pods -o wide` | List Pods with node placement and IP |
+| `kubectl get deployments` | List Deployments and rollout status |
+| `kubectl rollout status deployment/api` | Watch a rolling update's progress |
+| `kubectl rollout undo deployment/api` | Roll back to the previous Deployment revision |
+| `kubectl scale deployment/api --replicas=5` | Manually scale replica count |
+| `kubectl create secret generic db-creds --from-literal=password=s3cr3t` | Create a Secret imperatively |
+| `kubectl get secret db-creds -o jsonpath='{.data.password}' \| base64 -d` | Decode a Secret's value |
+| `kubectl exec -it <pod-name> -- /bin/sh` | Shell into a running container |
+| `kubectl logs -f <pod-name> --previous` | Logs from a crashed container's last run |
 
 ### Real-World Practical Example
 
@@ -2214,14 +2179,14 @@ Internet ──► Ingress Controller (nginx) ──► Ingress Rules ──┬�
 
 ### Core Commands & Syntax
 
-```bash
-kubectl get storageclass                       # List available storage classes
-kubectl get pv                                    # List all PersistentVolumes cluster-wide
-kubectl get pvc -n production                       # List PersistentVolumeClaims in a namespace
-kubectl describe pvc data-pvc -n production            # Check binding status and events
-kubectl get ingress -n production                         # List Ingress resources and their hosts
-kubectl describe ingress api-ingress -n production           # Inspect routing rules and backend status
-```
+| Command | Description |
+|---|---|
+| `kubectl get storageclass` | List available storage classes |
+| `kubectl get pv` | List all PersistentVolumes cluster-wide |
+| `kubectl get pvc -n production` | List PersistentVolumeClaims in a namespace |
+| `kubectl describe pvc data-pvc -n production` | Check binding status and events |
+| `kubectl get ingress -n production` | List Ingress resources and their hosts |
+| `kubectl describe ingress api-ingress -n production` | Inspect routing rules and backend status |
 
 ### Real-World Practical Example
 
@@ -2345,17 +2310,17 @@ As applications grow, managing dozens of raw YAML manifests per environment beco
 
 ### Core Commands & Syntax
 
-```bash
-helm create mychart                       # Scaffold a new chart with standard structure
-helm install myapp ./mychart --namespace production --create-namespace   # Install a chart as a release
-helm upgrade myapp ./mychart -f values-prod.yaml     # Upgrade an existing release with new values
-helm rollback myapp 2                       # Roll back to revision 2 of the release
-helm list -n production                       # List all releases in a namespace
-helm history myapp -n production                # Show revision history of a release
-helm template ./mychart                            # Render templates locally WITHOUT installing (debugging)
-helm lint ./mychart                                  # Validate chart structure/syntax
-helm uninstall myapp -n production                     # Remove a release entirely
-```
+| Command | Description |
+|---|---|
+| `helm create mychart` | Scaffold a new chart with standard structure |
+| `helm install myapp ./mychart --namespace production --create-namespace` | Install a chart as a release |
+| `helm upgrade myapp ./mychart -f values-prod.yaml` | Upgrade an existing release with new values |
+| `helm rollback myapp 2` | Roll back to revision 2 of the release |
+| `helm list -n production` | List all releases in a namespace |
+| `helm history myapp -n production` | Show revision history of a release |
+| `helm template ./mychart` | Render templates locally WITHOUT installing (debugging) |
+| `helm lint ./mychart` | Validate chart structure/syntax |
+| `helm uninstall myapp -n production` | Remove a release entirely |
 
 ### Real-World Practical Example
 
@@ -2506,15 +2471,14 @@ helm rollback myapp -n production
 
 ### Core Commands & Syntax
 
-```promql
-# --- PromQL Basics ---
-up                                            # 1 = target is up/scrapable, 0 = down
-rate(http_requests_total[5m])                   # Per-second average request rate over last 5 min
-sum(rate(http_requests_total[5m])) by (status)     # Request rate grouped by HTTP status code
-histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))  # p95 latency
-increase(http_requests_total{status="500"}[1h])      # Total count of 500 errors in the last hour
-avg(node_memory_MemAvailable_bytes) / avg(node_memory_MemTotal_bytes)       # Available memory ratio
-```
+| PromQL Query | Description |
+|---|---|
+| `up` | `1` = target is up/scrapable, `0` = down |
+| `rate(http_requests_total[5m])` | Per-second average request rate over last 5 min |
+| `sum(rate(http_requests_total[5m])) by (status)` | Request rate grouped by HTTP status code |
+| `histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))` | p95 latency |
+| `increase(http_requests_total{status="500"}[1h])` | Total count of 500 errors in the last hour |
+| `avg(node_memory_MemAvailable_bytes) / avg(node_memory_MemTotal_bytes)` | Available memory ratio |
 
 ### Real-World Practical Example
 
@@ -2635,16 +2599,11 @@ Prometheus stores the data; Grafana makes it human-readable and actionable. Dash
 
 ### Core Commands & Syntax
 
-```bash
-# Grafana is typically deployed via Helm in a k8s cluster
-helm repo add grafana https://grafana.github.io/helm-charts
-helm install grafana grafana/grafana -n monitoring --create-namespace \
-  --set persistence.enabled=true \
-  --set adminPassword='changeme-use-a-secret'
-
-# Retrieve the auto-generated admin password if not set explicitly
-kubectl get secret grafana -n monitoring -o jsonpath="{.data.admin-password}" | base64 -d
-```
+| Command | Description |
+|---|---|
+| `helm repo add grafana https://grafana.github.io/helm-charts` | Add the Grafana Helm chart repository |
+| `helm install grafana grafana/grafana -n monitoring --create-namespace --set persistence.enabled=true --set adminPassword='changeme-use-a-secret'` | Deploy Grafana into the cluster via Helm |
+| `kubectl get secret grafana -n monitoring -o jsonpath="{.data.admin-password}" \| base64 -d` | Retrieve the auto-generated admin password if not set explicitly |
 
 ### Real-World Practical Example
 
@@ -2774,22 +2733,17 @@ In a distributed system with dozens of ephemeral Pods, `kubectl logs` on individ
 
 ### Core Commands & Syntax
 
-```bash
-# Deploying the Loki stack via Helm (lighter-weight than EFK, integrates with existing Grafana)
-helm repo add grafana https://grafana.github.io/helm-charts
-helm install loki grafana/loki-stack -n monitoring \
-  --set promtail.enabled=true \
-  --set loki.persistence.enabled=true \
-  --set loki.persistence.size=50Gi
-```
+| Command | Description |
+|---|---|
+| `helm repo add grafana https://grafana.github.io/helm-charts` | Add the Grafana Helm chart repository |
+| `helm install loki grafana/loki-stack -n monitoring --set promtail.enabled=true --set loki.persistence.enabled=true --set loki.persistence.size=50Gi` | Deploy the Loki stack via Helm (lighter-weight than EFK, integrates with existing Grafana) |
 
-```logql
-# LogQL query examples (Loki's query language, similar to PromQL)
-{namespace="production", app="api"}                          # All logs from the api app in production
-{app="api"} |= "error"                                          # Filter for lines containing "error"
-{app="api"} | json | status_code >= 500                            # Parse JSON logs, filter by field
-sum(count_over_time({app="api"} |= "error" [5m])) by (pod)             # Error count per pod over 5 min
-```
+| LogQL Query | Description |
+|---|---|
+| `{namespace="production", app="api"}` | All logs from the api app in production |
+| `{app="api"} \|= "error"` | Filter for lines containing "error" |
+| `{app="api"} \| json \| status_code >= 500` | Parse JSON logs, filter by field |
+| `sum(count_over_time({app="api"} \|= "error" [5m])) by (pod)` | Error count per pod over 5 min |
 
 ### Real-World Practical Example
 
@@ -2916,23 +2870,18 @@ DevSecOps shifts security left — embedding scanning and secret hygiene directl
 
 ### Core Commands & Syntax
 
-```bash
-# --- Trivy ---
-trivy image myapp:1.0                            # Scan a built image for CVEs
-trivy image --severity CRITICAL,HIGH myapp:1.0     # Filter to only critical/high severity findings
-trivy fs .                                            # Scan a filesystem/repo directory (dependencies, IaC)
-trivy config .                                          # Scan Terraform/Kubernetes manifests for misconfigurations
-trivy image --format cyclonedx --output sbom.json myapp:1.0   # Generate an SBOM
-
-# --- Secret scanning ---
-trivy fs --scanners secret .                              # Detect hardcoded secrets/API keys in source
-gitleaks detect --source . -v                                # Alternative dedicated secret-scanning tool
-
-# --- Vault basics ---
-vault kv put secret/api/db-creds password="s3cr3t"           # Write a secret
-vault kv get secret/api/db-creds                                # Read a secret
-vault kv get -field=password secret/api/db-creds                  # Extract a specific field
-```
+| Category | Command | Description |
+|---|---|---|
+| Trivy | `trivy image myapp:1.0` | Scan a built image for CVEs |
+| Trivy | `trivy image --severity CRITICAL,HIGH myapp:1.0` | Filter to only critical/high severity findings |
+| Trivy | `trivy fs .` | Scan a filesystem/repo directory (dependencies, IaC) |
+| Trivy | `trivy config .` | Scan Terraform/Kubernetes manifests for misconfigurations |
+| Trivy | `trivy image --format cyclonedx --output sbom.json myapp:1.0` | Generate an SBOM |
+| Secret Scanning | `trivy fs --scanners secret .` | Detect hardcoded secrets/API keys in source |
+| Secret Scanning | `gitleaks detect --source . -v` | Alternative dedicated secret-scanning tool |
+| Vault | `vault kv put secret/api/db-creds password="s3cr3t"` | Write a secret |
+| Vault | `vault kv get secret/api/db-creds` | Read a secret |
+| Vault | `vault kv get -field=password secret/api/db-creds` | Extract a specific field |
 
 ### Real-World Practical Example
 
